@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analysis — Reqwise</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
-</head>
-<body>
-<div id="site-header"></div>
-<main id="main"></main>
-<div id="site-footer"></div>
-<script type="module">
-import { mountChrome, ICON, esc, loadResult, highlight, copyText } from './js/app.js';
-mountChrome('analysis.html');
-const r = loadResult(), main = document.getElementById('main');
 
-if (!r) {
-  main.innerHTML = `<section class="pagehead"><div class="wrap"><h1>No analysis yet</h1><p>Paste a client request first.</p></div></section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Analysis — Reqwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <div id="site-header"></div>
+  <main id="main"></main>
+  <div id="site-footer"></div>
+  <script type="module">
+    import { mountChrome, ICON, esc, loadResult, highlight, copyText } from './js/app.js';
+    mountChrome('analysis.html');
+    const r = loadResult(), main = document.getElementById('main');
+
+    if (!r) {
+      main.innerHTML = `<section class="pagehead"><div class="wrap"><h1>No analysis yet</h1><p>Paste a client request first.</p></div></section>
   <section class="pull"><div class="wrap"><div class="card noresult"><h2>Nothing to show yet</h2><p class="note" style="margin-bottom:22px">Analyse a request and the results will appear here.</p><a class="btn btn-primary" href="input.html">Analyse a request</a></div></div></section>`;
-} else {
-  const s = r.score, col = s.verdict.level === 'good' ? '#10B981' : s.verdict.level === 'mid' ? '#F59E0B' : '#F43F5E';
-  const tabs = [['confirmed', 'Confirmed', s.confirmed + r.confirmed.filter(c => c.category === 'Exclusion').length], ['unclear', 'Unclear', r.unclear.length], ['missing', 'Missing', r.missing.length], ['questions', 'Questions', r.questions.length], ['deliverables', 'Deliverables', r.deliverables.length]];
-  const empty = (m) => `<div class="card empty" style="grid-column:1/-1">${esc(m)}</div>`;
-  const panels = {
-    confirmed: r.confirmed.map((c) => `<article class="card item ok"><header><h3>${esc(c.title)}</h3><span class="badge ${c.category === 'Exclusion' ? 'gray' : 'ok'}">${c.category === 'Exclusion' ? 'Excluded' : 'Confirmed'}</span></header><p>${esc(c.detail)}</p><div class="q"><small>CLIENT WROTE</small>“${esc(c.quote)}”</div></article>`).join('') || empty('Nothing in the request is specific enough to confirm yet.'),
-    unclear: r.unclear.map((u) => `<article class="card item warn"><header><h3>${esc(u.title)}</h3><span class="badge warn">${esc(u.priority)}</span></header><p>${esc(u.why)}</p><div class="q"><small>CLIENT WROTE</small>“${esc(u.quote)}”</div><p class="ask"><small>Ask the client</small>${esc(u.clarification)}</p></article>`).join('') || empty('No unclear wording found.'),
-    missing: r.missing.map((m) => `<article class="card item bad"><header><h3>${esc(m.title)}</h3><span class="badge bad">${esc(m.priority)}</span></header><p>${esc(m.why)}</p><p class="ask"><small>Ask the client</small>${esc(m.question)}</p></article>`).join('') || empty('No missing decisions detected.'),
-    questions: `<div class="qlist" style="grid-column:1/-1">${r.questions.map((q, i) => `<div class="card qrow"><div class="n">${i + 1}</div><div><p>${esc(q.question)}</p><small>${esc(q.priority)} priority · ${esc(q.source)} · ${esc(q.topic)}</small></div></div>`).join('') || '<div class="card empty">No questions needed.</div>'}</div>`,
-    deliverables: `<div class="dl" style="grid-column:1/-1">${r.deliverables.map((d) => `<div class="card"><span class="badge ${d.status === 'confirmed' ? 'ok' : 'warn'}">${d.status === 'confirmed' ? 'Confirmed' : 'Pending'}</span><span>${esc(d.label)}</span>${d.note ? `<small class="note" style="margin-left:auto">${esc(d.note)}</small>` : ''}</div>`).join('') || '<div class="card empty">No deliverables identified yet.</div>'}</div>`,
-  };
-  main.innerHTML = `
+    } else {
+      const s = r.score, col = s.verdict.level === 'good' ? '#10B981' : s.verdict.level === 'mid' ? '#F59E0B' : '#F43F5E';
+      const tabs = [['confirmed', 'Confirmed', s.confirmed + r.confirmed.filter(c => c.category === 'Exclusion').length], ['unclear', 'Unclear', r.unclear.length], ['missing', 'Missing', r.missing.length], ['questions', 'Questions', r.questions.length], ['deliverables', 'Deliverables', r.deliverables.length]];
+      const empty = (m) => `<div class="card empty" style="grid-column:1/-1">${esc(m)}</div>`;
+      const panels = {
+        confirmed: r.confirmed.map((c) => `<article class="card item ok"><header><h3>${esc(c.title)}</h3><span class="badge ${c.category === 'Exclusion' ? 'gray' : 'ok'}">${c.category === 'Exclusion' ? 'Excluded' : 'Confirmed'}</span></header><p>${esc(c.detail)}</p><div class="q"><small>CLIENT WROTE</small>“${esc(c.quote)}”</div></article>`).join('') || empty('Nothing in the request is specific enough to confirm yet.'),
+        unclear: r.unclear.map((u) => `<article class="card item warn"><header><h3>${esc(u.title)}</h3><span class="badge warn">${esc(u.priority)}</span></header><p>${esc(u.why)}</p><div class="q"><small>CLIENT WROTE</small>“${esc(u.quote)}”</div><p class="ask"><small>Ask the client</small>${esc(u.clarification)}</p></article>`).join('') || empty('No unclear wording found.'),
+        missing: r.missing.map((m) => `<article class="card item bad"><header><h3>${esc(m.title)}</h3><span class="badge bad">${esc(m.priority)}</span></header><p>${esc(m.why)}</p><p class="ask"><small>Ask the client</small>${esc(m.question)}</p></article>`).join('') || empty('No missing decisions detected.'),
+        questions: `<div class="qlist" style="grid-column:1/-1">${r.questions.map((q, i) => `<div class="card qrow"><div class="n">${i + 1}</div><div><p>${esc(q.question)}</p><small>${esc(q.priority)} priority · ${esc(q.source)} · ${esc(q.topic)}</small></div></div>`).join('') || '<div class="card empty">No questions needed.</div>'}</div>`,
+        deliverables: `<div class="dl" style="grid-column:1/-1">${r.deliverables.map((d) => `<div class="card"><span class="badge ${d.status === 'confirmed' ? 'ok' : 'warn'}">${d.status === 'confirmed' ? 'Confirmed' : 'Pending'}</span><span>${esc(d.label)}</span>${d.note ? `<small class="note" style="margin-left:auto">${esc(d.note)}</small>` : ''}</div>`).join('') || '<div class="card empty">No deliverables identified yet.</div>'}</div>`,
+      };
+      main.innerHTML = `
   <section class="pagehead"><div class="blob b1"></div><div class="blob b3"></div><div class="wrap">
     <div class="eyebrow" style="color:#A99BFF">Step 2 of 3 · Analysis</div><h1>${esc(r.title)}</h1><p>${esc(r.overview)}</p></div></section>
   <section class="pull"><div class="wrap">
+    ${r.lowConfidence ? '<div class="card" style="padding:16px 20px;margin-bottom:18px;border-left:5px solid #F59E0B;background:#FFFBEB"><b>Low confidence.</b> Very little of this text was recognised, so the result is mostly a list of missing details. Ask the client for more detail, or edit the brief by hand.</div>' : ''}
     <div class="card summary">
       <div class="ring" style="--p:${s.clarity};--c:${col}" role="img" aria-label="Brief readiness ${s.clarity} percent"><div><b>${s.clarity}%</b><small>Ready</small></div></div>
       <div><h2>${esc(s.verdict.text)}</h2><p>Readiness compares what is confirmed with what is unclear or missing. Unclear items count as only partly settled.</p>
@@ -48,10 +55,12 @@ if (!r) {
     <div class="actionbar"><div><b>Ready to turn this into a brief?</b><p>It opens as an editable document you can copy or print.</p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" id="cq">${ICON.copy} Copy questions</button><a class="btn btn-primary" href="brief.html">Open editable brief ${ICON.arrow}</a></div></div>
   </div></section>`;
-  const show = (k) => { document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === k)); tabs.forEach(([x]) => { document.getElementById('p-' + x).hidden = x !== k; }); };
-  document.querySelectorAll('.tab').forEach((t) => t.onclick = () => show(t.dataset.tab));
-  document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { show(b.dataset.go); document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth' }); });
-  document.getElementById('cq').onclick = () => copyText(r.questions.map((q, i) => `${i + 1}. ${q.question}`).join('\n'), 'Questions copied');
-}
-</script>
-</body></html>
+      const show = (k) => { document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === k)); tabs.forEach(([x]) => { document.getElementById('p-' + x).hidden = x !== k; }); };
+      document.querySelectorAll('.tab').forEach((t) => t.onclick = () => show(t.dataset.tab));
+      document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { show(b.dataset.go); document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth' }); });
+      document.getElementById('cq').onclick = () => copyText(r.questions.map((q, i) => `${i + 1}. ${q.question}`).join('\n'), 'Questions copied');
+    }
+  </script>
+</body>
+
+</html>
