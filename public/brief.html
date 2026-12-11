@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project brief — BriefReady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main"></main>
+<div id="site-footer"></div>
+<script type="module">
+import { mountChrome, ICON, esc, loadResult, load, save, drop, copyText, toast } from './js/app.js';
+mountChrome('brief.html');
+const main = document.getElementById('main');
+const r = loadResult();
+const KEY = 'briefready:brief';
+
+if (!r) {
+  main.innerHTML = `<section class="pagehead"><div class="wrap"><h1>No brief yet</h1><p>Analyse a request to generate a draft brief.</p></div></section><section class="pull"><div class="wrap"><div class="card noresult"><h2>Nothing to edit yet</h2><p class="note" style="margin-bottom:22px">Paste a client request and your draft brief will appear here.</p><a class="btn btn-primary" href="input.html">Analyse a request</a></div></div></section>`;
+} else {
+  let n = 0; const uid = () => 'b' + Date.now().toString(36) + (++n);
+  const fresh = () => ({
+    key: r.analysedAt, title: r.title, overview: r.overview, original: r.sourceText, date: r.analysedAt,
+    confirmed: r.confirmed.map((c) => ({ id: uid(), title: c.title, detail: c.detail, quote: c.quote })),
+    unclear: r.unclear.map((u) => ({ id: uid(), title: u.title, detail: u.why, quote: u.quote, ask: u.clarification })),
+    missing: r.missing.map((m) => ({ id: uid(), title: m.title, detail: m.why, ask: m.question })),
+    deliverables: r.deliverables.map((d) => ({ id: uid(), label: d.label, status: d.status, done: false })),
+    questions: r.questions.map((q) => ({ id: uid(), priority: q.priority, text: q.question })),
+  });
+  let B = load(KEY); if (!B || B.key !== r.analysedAt) B = fresh();
+  const persist = () => save(KEY, B);
+
+  /* ----- exporters ----- */
+  const dateStr = () => new Date(B.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  function toMarkdown(plain = false) {
+    const b = (t) => (plain ? t : `**${t}**`), h = (t) => (plain ? `\n${t.toUpperCase()}\n${'-'.repeat(t.length)}` : `\n## ${t}`);
+    const qt = (t) => (plain ? `   Client wrote: "${t}"` : `  > “${t}”`);
+    const L = [plain ? B.title.toUpperCase() : `# ${B.title}`, `Draft project brief · ${dateStr()}`];
+    L.push(h('Overview'), B.overview);
+    L.push(h('Original request (verbatim)'), ...B.original.split('\n').map((l) => (plain ? l : `> ${l}`)));
+    L.push(h('Confirmed requirements'), ...(B.confirmed.length ? B.confirmed.flatMap((c) => [`- ${b(c.title)}: ${c.detail}`, qt(c.quote)]) : ['- None yet']));
+    L.push(h('Unclear wording (needs the client’s answer)'), ...(B.unclear.length ? B.unclear.flatMap((u) => [`- ${b(u.title)}: ${u.detail}`, qt(u.quote), `  Ask: ${u.ask}`]) : ['- None']));
+    L.push(h('Missing decisions'), ...(B.missing.length ? B.missing.flatMap((m) => [`- ${b(m.title)}: ${m.detail}`, `  Ask: ${m.ask}`]) : ['- None']));
+    L.push(h('Deliverables checklist'), ...(B.deliverables.length ? B.deliverables.map((d) => `- [${d.done ? 'x' : ' '}] ${d.label} (${d.status === 'confirmed' ? 'confirmed' : 'pending client answer'})`) : ['- None yet']));
+    L.push(h('Questions for the client'), ...(B.questions.length ? B.questions.map((q, i) => `${i + 1}. [${q.priority}] ${q.text}`) : ['- None']));
+    return L.join('\n') + '\n';
+  }
+  const clientMessage = () => `Hi,\n\nThanks for sending over the request for "${B.title}". Before I start, could you help me with a few questions so we're both expecting the same result?\n\n${B.questions.map((q, i) => `${i + 1}. ${q.text}`).join('\n')}\n\nOnce I have your answers I'll confirm the scope in writing.\n\nThanks!\n`;
+
+  /* ----- render ----- */
+  const ed = (txt, attrs, ph = '') => `<div contenteditable="true" spellcheck="true" data-ph="${ph}" ${attrs}>${esc(txt)}</div>`;
+  const x = (sec, id) => `<button class="x" data-del="${sec}:${id}" aria-label="Remove item" title="Remove">×</button>`;
+  function render() {
+    main.innerHTML = `
+    <div class="toolbar"><div class="wrap">
+      <span class="hint">✎ Click any text to edit. Changes save automatically.</span>
+      <div class="grp">
+        <button class="btn btn-primary btn-sm" id="copy">${ICON.copy} Copy brief</button>
+        <div class="menu" id="menu"><button class="btn btn-line btn-sm" id="more" aria-haspopup="true">More ▾</button>
+          <div class="pop"><button data-a="plain">Copy as plain text</button><button data-a="md">Copy as Markdown</button><button data-a="msg">Copy questions as client message</button><button data-a="dl">Download .md file</button><button data-a="print">Print / Save as PDF</button><button data-a="reset">Reset all edits</button></div></div>
+        <a class="btn btn-line btn-sm" href="analysis.html">← Results</a></div></div></div>
+    <article class="paper" id="doc">
+      <div class="doc-kicker">Draft project brief</div>
+      ${`<h1 contenteditable="true" spellcheck="true" data-f="title" data-ph="Project title">${esc(B.title)}</h1>`}
+      <div class="meta">Prepared ${esc(dateStr())} · Based on the client’s own words</div>
+      <h2><i></i>Overview</h2>
+      ${ed(B.overview, 'data-f="overview"', 'Add an overview')}
+      <h2><i></i>Original request</h2><p class="note">Kept word for word, so everyone can check the brief against it.</p>
+      <div class="orig">${esc(B.original)}</div>
+
+      <h2><i></i>Confirmed requirements</h2><p class="note">The client said these clearly. Each one quotes the request.</p>
+      ${B.confirmed.map((c) => `<div class="row ok"><div class="body">${ed(c.title, `class="t" data-s="confirmed" data-id="${c.id}" data-k="title"`)}${ed(c.detail, `class="d" data-s="confirmed" data-id="${c.id}" data-k="detail"`)}${ed(c.quote, `class="src" data-s="confirmed" data-id="${c.id}" data-k="quote"`)}</div>${x('confirmed', c.id)}</div>`).join('')}
+      <button class="add" data-add="confirmed">+ Add requirement</button>
+
+      <h2><i></i>Unclear wording</h2><p class="note">Mentioned, but too vague to build from. Needs the client’s answer.</p>
+      ${B.unclear.map((u) => `<div class="row warn"><div class="body">${ed(u.title, `class="t" data-s="unclear" data-id="${u.id}" data-k="title"`)}${ed(u.detail, `class="d" data-s="unclear" data-id="${u.id}" data-k="detail"`)}${ed(u.quote, `class="src" data-s="unclear" data-id="${u.id}" data-k="quote"`)}${ed(u.ask, `class="d" data-ph="Question to ask" data-s="unclear" data-id="${u.id}" data-k="ask"`)}</div>${x('unclear', u.id)}</div>`).join('')}
+      <button class="add" data-add="unclear">+ Add unclear item</button>
+
+      <h2><i></i>Missing decisions</h2><p class="note">Not mentioned at all, but needed before work can start.</p>
+      ${B.missing.map((m) => `<div class="row bad"><div class="body">${ed(m.title, `class="t" data-s="missing" data-id="${m.id}" data-k="title"`)}${ed(m.detail, `class="d" data-s="missing" data-id="${m.id}" data-k="detail"`)}${ed(m.ask, `class="d" data-ph="Question to ask" data-s="missing" data-id="${m.id}" data-k="ask"`)}</div>${x('missing', m.id)}</div>`).join('')}
+      <button class="add" data-add="missing">+ Add missing decision</button>
+
+      <h2><i></i>Deliverables checklist</h2><p class="note">Only what the client asked for, plus items waiting on an answer. Tick them off as you deliver.</p>
+      ${B.deliverables.map((d) => `<div class="check"><input type="checkbox" data-chk="${d.id}" ${d.done ? 'checked' : ''} aria-label="Done"><div class="l">${ed(d.label, `data-s="deliverables" data-id="${d.id}" data-k="label"`)}</div><span class="badge ${d.status === 'confirmed' ? 'ok' : 'warn'}">${d.status === 'confirmed' ? 'Confirmed' : 'Pending'}</span>${x('deliverables', d.id)}</div>`).join('')}
+      <button class="add" data-add="deliverables">+ Add deliverable</button>
+
+      <h2><i></i>Questions for the client</h2><p class="note">Most important first. Click a priority tag to change it.</p>
+      ${B.questions.map((q) => `<div class="qn"><button class="pri ${q.priority}" data-pri="${q.id}">${q.priority}</button><div class="l">${ed(q.text, `data-s="questions" data-id="${q.id}" data-k="text"`)}</div>${x('questions', q.id)}</div>`).join('')}
+      <button class="add" data-add="questions">+ Add question</button>
+    </article>`;
+    wire();
+  }
+
+  function wire() {
+    const doc = document.getElementById('doc');
+    doc.addEventListener('input', (e) => {
+      const t = e.target; if (!t.isContentEditable) return;
+      const v = t.innerText.replace(/\u00a0/g, ' ');
+      if (t.dataset.f) B[t.dataset.f] = v;
+      else { const it = B[t.dataset.s]?.find((i) => i.id === t.dataset.id); if (it) it[t.dataset.k] = v; }
+      persist();
+    });
+    doc.addEventListener('paste', (e) => { if (e.target.isContentEditable) { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); } });
+    doc.addEventListener('keydown', (e) => { const t = e.target; if (e.key === 'Enter' && t.isContentEditable && (t.tagName === 'H1' || ['questions', 'deliverables'].includes(t.dataset.s))) { e.preventDefault(); t.blur(); } });
+    doc.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { const [s, id] = b.dataset.del.split(':'); B[s] = B[s].filter((i) => i.id !== id); persist(); render(); });
+    doc.querySelectorAll('[data-chk]').forEach((c) => c.onchange = () => { B.deliverables.find((d) => d.id === c.dataset.chk).done = c.checked; persist(); });
+    doc.querySelectorAll('[data-pri]').forEach((b) => b.onclick = () => { const q = B.questions.find((i) => i.id === b.dataset.pri); q.priority = { High: 'Medium', Medium: 'Low', Low: 'High' }[q.priority]; persist(); render(); });
+    doc.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => {
+      const s = b.dataset.add, id = uid();
+      const blank = { confirmed: { title: 'New requirement', detail: 'Describe it', quote: '' }, unclear: { title: 'New unclear item', detail: 'Why it is unclear', quote: '', ask: '' }, missing: { title: 'New missing decision', detail: 'Why it matters', ask: '' }, deliverables: { label: 'New deliverable', status: 'pending', done: false }, questions: { priority: 'Medium', text: 'New question' } }[s];
+      B[s].push({ id, ...blank }); persist(); render();
+      setTimeout(() => { const el = document.querySelector(`[data-id="${id}"]`); if (el) { el.focus(); document.getSelection().selectAllChildren(el); } }, 30);
+    });
+    document.getElementById('copy').onclick = () => copyText(toMarkdown(true), 'Brief copied to clipboard');
+    const menu = document.getElementById('menu');
+    document.getElementById('more').onclick = (e) => { e.stopPropagation(); menu.classList.toggle('open'); };
+    document.addEventListener('click', () => menu.classList.remove('open'), { once: true });
+    menu.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => {
+      menu.classList.remove('open'); const a = b.dataset.a;
+      if (a === 'plain') copyText(toMarkdown(true), 'Copied as plain text');
+      if (a === 'md') copyText(toMarkdown(false), 'Copied as Markdown');
+      if (a === 'msg') copyText(clientMessage(), 'Message for the client copied');
+      if (a === 'print') window.print();
+      if (a === 'reset') { if (confirm('Discard all your edits and restore the generated brief?')) { B = fresh(); persist(); render(); toast('Brief reset'); } }
+      if (a === 'dl') { const url = URL.createObjectURL(new Blob([toMarkdown(false)], { type: 'text/markdown' })); const l = document.createElement('a'); l.href = url; l.download = (B.title || 'brief').replace(/[^\w]+/g, '-').toLowerCase() + '.md'; l.click(); URL.revokeObjectURL(url); toast('Downloaded'); }
+    });
+  }
+  persist(); render();
+}
+</script>
+</body></html>

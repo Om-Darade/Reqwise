@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyse a request — BriefReady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="pagehead"><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap"><div class="eyebrow" style="color:#A99BFF">Step 1 of 3</div>
+  <h1>Paste the client’s request.</h1>
+  <p>Email, chat message, call notes: paste it exactly as it came. We’ll find what’s solid, what’s fuzzy and what’s missing.</p></div></section>
+<section class="pull"><div class="wrap work">
+  <div class="card editor">
+    <div class="alert" id="err" role="alert"></div>
+    <div class="editor-head"><label for="req">Client request</label>
+      <div class="ex" role="group" aria-label="Load an example" id="ex"></div></div>
+    <textarea id="req" maxlength="5000" placeholder="e.g. Build a modern website quickly" spellcheck="true"></textarea>
+    <div class="editor-foot">
+      <div style="display:flex;gap:14px;align-items:center"><span class="meter" id="meter">0 / 5,000</span><button class="btn btn-line btn-sm" id="clear" type="button">Clear</button></div>
+      <button class="btn btn-primary" id="go" type="button">Analyse request <span id="ar"></span></button>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="card tip"><h3>What you’ll get</h3><div class="legend">
+      <span><i class="dot ok"></i>Confirmed, with exact quotes</span>
+      <span><i class="dot warn"></i>Unclear wording to clarify</span>
+      <span><i class="dot bad"></i>Missing decisions</span></div></div>
+    <div class="card tip"><h3>Tips for better results</h3><ul>
+      <li>Paste the full message, not a summary.</li>
+      <li>Keep the client’s own wording. We quote it back.</li>
+      <li>Add several messages together if the request came in pieces.</li></ul></div>
+    <div class="card tip"><h3>Private by design</h3><p class="note">Analysis runs in your browser. No account, no API key, and nothing is sent to an AI service.</p></div>
+  </aside>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script type="module">
+import { mountChrome, ICON, EXAMPLES, saveResult, saveInput, loadInput } from './js/app.js';
+import { analyse } from './js/engine.js';
+mountChrome('input.html'); document.getElementById('ar').innerHTML = ICON.arrow;
+const req = document.getElementById('req'), meter = document.getElementById('meter'), err = document.getElementById('err');
+const upd = () => meter.textContent = `${req.value.length.toLocaleString()} / 5,000`;
+req.value = loadInput(); upd();
+const ex = document.getElementById('ex');
+Object.keys(EXAMPLES).forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => { req.value = EXAMPLES[k]; upd(); err.classList.remove('show'); req.focus(); }; ex.appendChild(b); });
+req.addEventListener('input', upd);
+document.getElementById('clear').onclick = () => { req.value = ''; saveInput(''); upd(); err.classList.remove('show'); req.focus(); };
+function go() {
+  const t = req.value.trim();
+  if (t.length < 10) { err.textContent = 'Please paste at least a sentence (10+ characters), or pick an example above.'; err.classList.add('show'); req.focus(); return; }
+  try { saveInput(t); saveResult(analyse(t)); location.href = 'analysis.html'; }
+  catch (e) { err.textContent = 'Something went wrong while analysing. Your text is still here. Please try again.'; err.classList.add('show'); }
+}
+document.getElementById('go').onclick = go;
+req.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') go(); });
+</script>
+</body></html>

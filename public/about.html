@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works — BriefReady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="pagehead"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap"><div class="eyebrow" style="color:#A99BFF">Method</div><h1>Nothing is silently invented.</h1><p>BriefReady follows one rule: the brief may only contain what the client actually said, plus clearly labelled questions.</p></div></section>
+<section class="s"><div class="wrap prose">
+  <h2 style="margin-top:0">The three buckets</h2>
+  <div class="legend-cards">
+    <div class="lc"><span class="badge ok">Confirmed</span><div><b>Stated clearly.</b><p>Each confirmed item carries an exact quote from the request. If it can’t be quoted, it isn’t confirmed. Things the client explicitly rules out (“no login needed”) are recorded as exclusions.</p></div></div>
+    <div class="lc"><span class="badge warn">Unclear</span><div><b>Mentioned, but you can’t build from it.</b><p>Subjective words (“modern”), unmeasured claims (“fast”), vague dates (“next quarter”), hedges (“maybe”, “if possible”), unnamed integrations, undecided options (“WordPress or Shopify”) and references (“like Amazon”).</p></div></div>
+    <div class="lc"><span class="badge bad">Missing</span><div><b>Never mentioned.</b><p>Decisions most projects need: pages, features, who supplies content, deadline, budget, definition of done, feedback rounds, hosting, users, accounts, payments and more. Only those relevant to the request are raised.</p></div></div>
+  </div>
+  <h2>Deliverables and questions</h2>
+  <p>The checklist lists what the client asked for (marked <b>Confirmed</b>) and items waiting on an answer (marked <b>Pending</b>). It never adds features nobody requested. Questions are written for the client, most important first, one per topic.</p>
+  <h2>Edit, copy, share</h2>
+  <ul><li>Every line in the brief is editable, and you can add or remove items.</li><li>Copy as plain text or Markdown, download a file, or print to PDF.</li><li>“Copy questions as client message” gives you a ready-to-send note.</li></ul>
+  <h2>Honest limits</h2>
+  <p>BriefReady uses transparent rules, not a language model. It is deliberately cautious: it may flag something you consider clear, or miss an unusual phrase. Treat the result as a strong first draft and edit it. Requests work best in English.</p>
+  <h2>Privacy</h2>
+  <p>Your text is analysed in your browser and saved only on your device. There is no account, and no API key or third-party AI is involved.</p>
+  <div style="margin-top:40px"><a class="btn btn-primary" href="input.html">Analyse a request</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script type="module">import { mountChrome } from './js/app.js'; mountChrome('about.html');</script>
+</body></html>
