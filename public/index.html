@@ -1,131 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reqwise — Turn a vague request into a clear project brief</title>
-<meta name="description" content="Paste a client request and get a draft brief: what is confirmed, what is unclear, what is missing. With exact quotes, a deliverables checklist and questions for the client. Free, no sign-up.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reqwise — Turn a vague request into a clear project brief</title>
+  <meta name="description"
+    content="Paste a client request and get a draft brief: what is confirmed, what is unclear, what is missing. With exact quotes, a deliverables checklist and questions for the client. Free, no sign-up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
 </head>
+
 <body>
-<div id="site-header"></div>
-<main>
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="wrap">
-    <div>
-      <span class="pill"><b></b> Free · No sign-up · Nothing is guessed</span>
-      <h1 class="big">Stop guessing what your client <span class="grad">really meant.</span></h1>
-      <p class="lead">Paste a project request. Reqwise separates what is <b style="color:#6EE7B7">confirmed</b> from what is <b style="color:#FCD34D">unclear</b> and what is <b style="color:#FDA4AF">missing</b>, quotes the client’s own words, and writes the questions to ask before you start.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="input.html">Analyse a request <span id="ar"></span></a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+  <div id="site-header"></div>
+  <main>
+    <section class="hero">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="wrap">
+        <div>
+          <span class="pill"><b></b> Free · No sign-up · Nothing is guessed</span>
+          <h1 class="big">Stop guessing what your client <span class="grad">really meant.</span></h1>
+          <p class="lead">Paste a project request. Reqwise separates what is <b style="color:#6EE7B7">confirmed</b> from
+            what is <b style="color:#FCD34D">unclear</b> and what is <b style="color:#FDA4AF">missing</b>, quotes the
+            client’s own words, and writes the questions to ask before you start.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="input.html">Analyse a request <span id="ar"></span></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <div class="trust">
+            <span><svg viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>Exact client quotes</span>
+            <span><svg viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>Editable brief</span>
+            <span><svg viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg>One-click copy</span>
+          </div>
+        </div>
+
+        <div class="demo" aria-label="Live demo">
+          <div class="demo-top"><i></i><i></i><i></i><span>Live demo · type anything</span></div>
+          <label class="sr" for="demo-in">Client request</label>
+          <textarea id="demo-in" spellcheck="false">Build a modern website quickly</textarea>
+          <div class="tally">
+            <div class="t-ok"><b id="n-c">0</b><small>Confirmed</small></div>
+            <div class="t-warn"><b id="n-u">0</b><small>Unclear</small></div>
+            <div class="t-bad"><b id="n-m">0</b><small>Missing</small></div>
+          </div>
+          <ul id="demo-list" aria-live="polite"></ul>
+          <div class="demo-foot"><span id="demo-score">Brief readiness: –</span><a href="#" id="demo-open">Open full
+              analysis →</a></div>
+        </div>
       </div>
-      <div class="trust">
-        <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Exact client quotes</span>
-        <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Editable brief</span>
-        <span><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>One-click copy</span>
+    </section>
+
+    <section class="s" id="problem">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">The problem</div>
+          <h2 class="h">“Build a modern website quickly” is not a brief.</h2>
+          <p class="sub">How many pages? What must it do? Who writes the content? What does “quickly” mean? If you
+            silently fill the gaps, client and builder end up expecting different things.</p>
+        </div>
+        <div class="ba reveal">
+          <div class="panel">
+            <h3>What the client sent</h3>
+            <p class="quote">Build a <mark class="v">modern</mark> website <mark class="v">quickly</mark></p>
+            <p style="margin-top:14px;color:var(--muted)">7 words. At least 8 open decisions.</p>
+          </div>
+          <div class="arrow"><span><svg viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></span></div>
+          <div class="panel">
+            <h3>What Reqwise shows you</h3>
+            <div class="ch" style="margin-bottom:12px"><span class="chip g">✓ Website requested</span></div>
+            <div class="ch" style="margin-bottom:12px"><span class="chip w">? “modern” — whose taste?</span><span
+                class="chip w">? “quickly” — which date?</span></div>
+            <div class="ch"><span class="chip r">✕ No pages listed</span><span class="chip r">✕ No features</span><span
+                class="chip r">✕ Content owner</span><span class="chip r">✕ Definition of done</span></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="demo" aria-label="Live demo">
-      <div class="demo-top"><i></i><i></i><i></i><span>Live demo · type anything</span></div>
-      <label class="sr" for="demo-in">Client request</label>
-      <textarea id="demo-in" spellcheck="false">Build a modern website quickly</textarea>
-      <div class="tally">
-        <div class="t-ok"><b id="n-c">0</b><small>Confirmed</small></div>
-        <div class="t-warn"><b id="n-u">0</b><small>Unclear</small></div>
-        <div class="t-bad"><b id="n-m">0</b><small>Missing</small></div>
+    <section class="s" style="padding-top:0">
+      <div class="wrap">
+        <div class="center reveal">
+          <div class="eyebrow">Three buckets, zero guesswork</div>
+          <h2 class="h">Every line lands in exactly one place.</h2>
+        </div>
+        <div class="three">
+          <article class="cat ok reveal">
+            <div class="ico"><svg viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7" />
+              </svg></div>
+            <h3>Confirmed</h3>
+            <p>Stated plainly by the client. Each item comes with the exact sentence it was found in.</p>
+            <blockquote>“Clients need to log in to view their monthly invoices”</blockquote>
+          </article>
+          <article class="cat warn reveal">
+            <div class="ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+              </svg></div>
+            <h3>Unclear</h3>
+            <p>Mentioned, but vague, subjective or hedged. Flagged with a ready-to-send clarifying question.</p>
+            <blockquote>“launch sometime next quarter”</blockquote>
+          </article>
+          <article class="cat bad reveal">
+            <div class="ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M15 9l-6 6M9 9l6 6" />
+              </svg></div>
+            <h3>Missing</h3>
+            <p>Decisions that every project needs but the request never mentions: pages, content, deadline, budget,
+              “done”.</p>
+            <blockquote>No definition of done was given.</blockquote>
+          </article>
+        </div>
       </div>
-      <ul id="demo-list" aria-live="polite"></ul>
-      <div class="demo-foot"><span id="demo-score">Brief readiness: –</span><a href="#" id="demo-open">Open full analysis →</a></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="s" id="problem">
-  <div class="wrap">
-    <div class="center reveal"><div class="eyebrow">The problem</div>
-      <h2 class="h">“Build a modern website quickly” is not a brief.</h2>
-      <p class="sub">How many pages? What must it do? Who writes the content? What does “quickly” mean? If you silently fill the gaps, client and builder end up expecting different things.</p></div>
-    <div class="ba reveal">
-      <div class="panel"><h3>What the client sent</h3>
-        <p class="quote">Build a <mark class="v">modern</mark> website <mark class="v">quickly</mark></p>
-        <p style="margin-top:14px;color:var(--muted)">7 words. At least 8 open decisions.</p></div>
-      <div class="arrow"><span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-      <div class="panel"><h3>What Reqwise shows you</h3>
-        <div class="ch" style="margin-bottom:12px"><span class="chip g">✓ Website requested</span></div>
-        <div class="ch" style="margin-bottom:12px"><span class="chip w">? “modern” — whose taste?</span><span class="chip w">? “quickly” — which date?</span></div>
-        <div class="ch"><span class="chip r">✕ No pages listed</span><span class="chip r">✕ No features</span><span class="chip r">✕ Content owner</span><span class="chip r">✕ Definition of done</span></div></div>
-    </div>
-  </div>
-</section>
+    <section class="s dark" id="how">
+      <div class="blob b1" style="opacity:.25"></div>
+      <div class="wrap" style="position:relative">
+        <div class="center reveal">
+          <div class="eyebrow" style="color:#A99BFF">How it works</div>
+          <h2 class="h">From messy message to shareable brief in seconds.</h2>
+          <p class="sub">Runs entirely on built-in rules, so there is no account, no API key and your text stays in your
+            browser.</p>
+        </div>
+        <div class="feat">
+          <div class="reveal"><b>1 · Paste</b><span>Drop in the email, chat or notes exactly as they arrived.</span>
+          </div>
+          <div class="reveal"><b>2 · Review</b><span>See confirmed, unclear and missing items, with the original text
+              highlighted.</span></div>
+          <div class="reveal"><b>3 · Edit</b><span>Tweak any line, tick off the deliverables, add your own
+              questions.</span></div>
+          <div class="reveal"><b>4 · Copy</b><span>Copy as Markdown or text, or send the questions straight to the
+              client.</span></div>
+        </div>
+      </div>
+    </section>
 
-<section class="s" style="padding-top:0">
-  <div class="wrap">
-    <div class="center reveal"><div class="eyebrow">Three buckets, zero guesswork</div>
-      <h2 class="h">Every line lands in exactly one place.</h2></div>
-    <div class="three">
-      <article class="cat ok reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><h3>Confirmed</h3><p>Stated plainly by the client. Each item comes with the exact sentence it was found in.</p><blockquote>“Clients need to log in to view their monthly invoices”</blockquote></article>
-      <article class="cat warn reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></div><h3>Unclear</h3><p>Mentioned, but vague, subjective or hedged. Flagged with a ready-to-send clarifying question.</p><blockquote>“launch sometime next quarter”</blockquote></article>
-      <article class="cat bad reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div><h3>Missing</h3><p>Decisions that every project needs but the request never mentions: pages, content, deadline, budget, “done”.</p><blockquote>No definition of done was given.</blockquote></article>
-    </div>
-  </div>
-</section>
+    <section class="s">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>Clarify first. Build second.</h2>
+          <p>Try it on the last vague request you received.</p>
+          <a class="btn" href="input.html">Analyse a request <span id="ar2"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
 
-<section class="s dark" id="how">
-  <div class="blob b1" style="opacity:.25"></div>
-  <div class="wrap" style="position:relative">
-    <div class="center reveal"><div class="eyebrow" style="color:#A99BFF">How it works</div>
-      <h2 class="h">From messy message to shareable brief in seconds.</h2>
-      <p class="sub">Runs entirely on built-in rules, so there is no account, no API key and your text stays in your browser.</p></div>
-    <div class="feat">
-      <div class="reveal"><b>1 · Paste</b><span>Drop in the email, chat or notes exactly as they arrived.</span></div>
-      <div class="reveal"><b>2 · Review</b><span>See confirmed, unclear and missing items, with the original text highlighted.</span></div>
-      <div class="reveal"><b>3 · Edit</b><span>Tweak any line, tick off the deliverables, add your own questions.</span></div>
-      <div class="reveal"><b>4 · Copy</b><span>Copy as Markdown or text, or send the questions straight to the client.</span></div>
-    </div>
-  </div>
-</section>
+  <script type="module">
+    import { mountChrome, ICON, reveal, saveResult, saveInput, esc } from './js/app.js';
+    import { analyse } from './js/boost.js';
+    mountChrome('index.html', false);
+    document.getElementById('ar').innerHTML = ICON.arrow; document.getElementById('ar2').innerHTML = ICON.arrow;
+    reveal();
 
-<section class="s">
-  <div class="wrap"><div class="cta-band reveal">
-    <h2>Clarify first. Build second.</h2>
-    <p>Try it on the last vague request you received.</p>
-    <a class="btn" href="input.html">Analyse a request <span id="ar2"></span></a>
-  </div></div>
-</section>
-</main>
-<div id="site-footer"></div>
+    const inp = document.getElementById('demo-in'), list = document.getElementById('demo-list');
+    let current = null;
+    function run() {
+      const t = inp.value.trim();
+      if (t.length < 3) { list.innerHTML = '<li><em class="w">TIP</em>Type a client request above.</li>';['c', 'u', 'm'].forEach(k => document.getElementById('n-' + k).textContent = '0'); return; }
+      current = analyse(t);
+      const s = current.score;
+      document.getElementById('n-c').textContent = s.confirmed; document.getElementById('n-u').textContent = s.unclear; document.getElementById('n-m').textContent = s.missing;
+      document.getElementById('demo-score').textContent = `Brief readiness: ${s.clarity}%`;
+      const rows = [
+        ...current.confirmed.slice(0, 1).map((x) => ['g', 'OK', x.title]),
+        ...current.unclear.slice(0, 2).map((x) => ['w', 'UNCLEAR', x.title]),
+        ...current.missing.slice(0, 2).map((x) => ['r', 'MISSING', x.title]),
+      ].slice(0, 4);
+      list.innerHTML = rows.map(([c, l, t]) => `<li><em class="${c}">${l}</em><span>${esc(t)}</span></li>`).join('') || '<li><em class="w">TIP</em>Add more detail to see results.</li>';
+    }
+    let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 180); }); run();
+    document.getElementById('demo-open').addEventListener('click', (e) => {
+      e.preventDefault(); const t = inp.value.trim(); if (t.length < 10) { location.href = 'input.html'; return; }
+      saveInput(t); saveResult(analyse(t)); location.href = 'analysis.html';
+    });
+  </script>
+</body>
 
-<script type="module">
-import { mountChrome, ICON, reveal, saveResult, saveInput, esc } from './js/app.js';
-import { analyse } from './js/engine.js';
-mountChrome('index.html', false);
-document.getElementById('ar').innerHTML = ICON.arrow; document.getElementById('ar2').innerHTML = ICON.arrow;
-reveal();
-
-const inp = document.getElementById('demo-in'), list = document.getElementById('demo-list');
-let current = null;
-function run() {
-  const t = inp.value.trim();
-  if (t.length < 3) { list.innerHTML = '<li><em class="w">TIP</em>Type a client request above.</li>'; ['c','u','m'].forEach(k=>document.getElementById('n-'+k).textContent='0'); return; }
-  current = analyse(t);
-  const s = current.score;
-  document.getElementById('n-c').textContent = s.confirmed; document.getElementById('n-u').textContent = s.unclear; document.getElementById('n-m').textContent = s.missing;
-  document.getElementById('demo-score').textContent = `Brief readiness: ${s.clarity}%`;
-  const rows = [
-    ...current.confirmed.slice(0, 1).map((x) => ['g', 'OK', x.title]),
-    ...current.unclear.slice(0, 2).map((x) => ['w', 'UNCLEAR', x.title]),
-    ...current.missing.slice(0, 2).map((x) => ['r', 'MISSING', x.title]),
-  ].slice(0, 4);
-  list.innerHTML = rows.map(([c, l, t]) => `<li><em class="${c}">${l}</em><span>${esc(t)}</span></li>`).join('') || '<li><em class="w">TIP</em>Add more detail to see results.</li>';
-}
-let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 180); }); run();
-document.getElementById('demo-open').addEventListener('click', (e) => {
-  e.preventDefault(); const t = inp.value.trim(); if (t.length < 10) { location.href = 'input.html'; return; }
-  saveInput(t); saveResult(analyse(t)); location.href = 'analysis.html';
-});
-</script>
-</body></html>
+</html>

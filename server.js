@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { analyse } from './public/js/engine.js';
+import { analyse } from './public/js/boost.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();

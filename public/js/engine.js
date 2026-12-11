@@ -15,58 +15,84 @@ const MONTH = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|ju
 
 /* ---------- 1. Vague wording lexicon ---------- */
 const VAGUE = [
-  { id: 'style', topic: 'Look and feel', cat: 'SUBJECTIVE AESTHETIC', priority: 'Medium', key: 'design',
+  {
+    id: 'style', topic: 'Look and feel', cat: 'SUBJECTIVE AESTHETIC', priority: 'Medium', key: 'design',
     re: /\b(modern|trendy|sleek|stylish|fresh|cutting[- ]edge|state[- ]of[- ]the[- ]art|attractive|beautiful|pretty|good[- ]looking|eye[- ]catching|stunning|awesome|amazing|elegant|polished|catchy|creative|unique|premium|clean|minimal(?:ist)?|professional(?! services))\b/gi,
     why: (t) => `“${t}” is a matter of taste. Two people will picture two different designs.`,
-    ask: 'Could you share 2–3 websites or apps whose look you like (and one you dislike), plus any logo, brand colours or fonts we should use?' },
-  { id: 'usability', topic: 'Ease of use', cat: 'USABILITY CLAIM', priority: 'Medium', key: 'usability',
+    ask: 'Could you share 2–3 websites or apps whose look you like (and one you dislike), plus any logo, brand colours or fonts we should use?'
+  },
+  {
+    id: 'usability', topic: 'Ease of use', cat: 'USABILITY CLAIM', priority: 'Medium', key: 'usability',
     re: /\b(user[- ]friendly|easy to use|easy[- ]to[- ]use|intuitive|seamless|smooth|simple|easy|effortless|hassle[- ]free|easy to (?:manage|update|maintain))\b/gi,
     why: (t) => `“${t}” has no test attached. There is no way to show it has been achieved.`,
-    ask: 'What should a first-time user be able to do without help, and how quickly? (For example: “place an order in under 2 minutes”.)' },
-  { id: 'perf', topic: 'Speed / performance', cat: 'UNMEASURED PERFORMANCE', priority: 'Medium', key: 'performance',
+    ask: 'What should a first-time user be able to do without help, and how quickly? (For example: “place an order in under 2 minutes”.)'
+  },
+  {
+    id: 'perf', topic: 'Speed / performance', cat: 'UNMEASURED PERFORMANCE', priority: 'Medium', key: 'performance',
     re: /\b(fast(?!\s+turnaround)|speedy|lightning[- ]fast|high[- ]performance|snappy|quick to load|loads? quickly)\b/gi,
     why: (t) => `“${t}” can mean a 1-second page or a 5-second page. No target is given.`,
-    ask: 'What speed counts as “fast” for you? (For example: pages load in under 2 seconds on a mobile connection.)' },
-  { id: 'urgency', topic: 'Delivery date', cat: 'UNDEFINED TIMELINE', priority: 'High', key: 'deadline',
+    ask: 'What speed counts as “fast” for you? (For example: pages load in under 2 seconds on a mobile connection.)'
+  },
+  {
+    id: 'urgency', topic: 'Delivery date', cat: 'UNDEFINED TIMELINE', priority: 'High', key: 'deadline',
     re: /\b(quickly|asap|a\.s\.a\.p|as soon as possible|urgent(?:ly)?|soon|immediately|right away|rapidly|in no time|short (?:time|notice)|tight deadline|at the earliest|fast turnaround|quick turnaround|rush)\b/gi,
     why: (t) => `“${t}” is a feeling, not a date. It could mean 3 days or 3 months.`,
-    ask: 'What is the exact date the work must be delivered or launched, and is anything (an event, a campaign) depending on it?' },
-  { id: 'reltime', topic: 'Delivery date', cat: 'RELATIVE DEADLINE', priority: 'High', key: 'deadline',
+    ask: 'What is the exact date the work must be delivered or launched, and is anything (an event, a campaign) depending on it?'
+  },
+  {
+    id: 'reltime', topic: 'Delivery date', cat: 'RELATIVE DEADLINE', priority: 'High', key: 'deadline',
     re: /\b((?:sometime\s+)?next (?:quarter|month|week|year)|this (?:quarter|year|month)|sometime(?: soon)?|(?:early|late|mid)[- ](?:next )?(?:week|month|quarter|year)|end of (?:the )?(?:week|month|quarter|year)|by (?:the )?(?:summer|winter|spring|autumn|fall)|(?:a )?(?:couple|few) of (?:days|weeks|months)|a few (?:days|weeks|months)|shortly|in a while|when (?:you|we) can|whenever)\b/gi,
     why: (t) => `“${t}” moves depending on today’s date and who is reading it, so it cannot be scheduled.`,
-    ask: 'Please give an exact calendar date for the launch, and say whether it is a hard deadline or a target.' },
-  { id: 'quality', topic: 'Quality bar', cat: 'UNMEASURED QUALITY', priority: 'Medium', key: 'quality',
+    ask: 'Please give an exact calendar date for the launch, and say whether it is a hard deadline or a target.'
+  },
+  {
+    id: 'quality', topic: 'Quality bar', cat: 'UNMEASURED QUALITY', priority: 'Medium', key: 'quality',
     re: /\b(scalable|robust|reliable|secure|safe|powerful|flexible|future[- ]proof|enterprise[- ]grade|stable|high[- ]quality|top[- ]notch|world[- ]class|best[- ]in[- ]class|industry[- ]standard|perfect|best)\b/gi,
     why: (t) => `“${t}” is a quality claim with no number behind it.`,
-    ask: 'What are the real limits? (For example: how many users at once, expected uptime, what data is sensitive, any required standards.)' },
-  { id: 'quantity', topic: 'How many', cat: 'UNDEFINED QUANTITY', priority: 'Medium', key: 'quantity',
+    ask: 'What are the real limits? (For example: how many users at once, expected uptime, what data is sensitive, any required standards.)'
+  },
+  {
+    id: 'quantity', topic: 'How many', cat: 'UNDEFINED QUANTITY', priority: 'Medium', key: 'quantity',
     re: /\b(a few|several|some|many|lots of|a lot of|multiple|various|numerous|a number of|a bunch of|a couple of|plenty of)\b(?=\s+\w)/gi,
     why: (t) => `“${t}” hides the real number, and the number decides the effort.`,
-    ask: 'Please give an exact number or a list for this. (For example: “5 pages: Home, About, Services, Blog, Contact”.)' },
-  { id: 'open', topic: 'Scope boundary', cat: 'OPEN-ENDED SCOPE', priority: 'High', key: 'scope',
+    ask: 'Please give an exact number or a list for this. (For example: “5 pages: Home, About, Services, Blog, Contact”.)'
+  },
+  {
+    id: 'open', topic: 'Scope boundary', cat: 'OPEN-ENDED SCOPE', priority: 'High', key: 'scope',
     re: /\b(etc\.?|and so on|and more|and stuff|and others|things like|something like|or something|as needed|as required|whatever|anything else|kind of|sort of|and the like|the usual|standard features|basic|typical|usual)\b/gi,
     why: (t) => `“${t}” leaves the edge of the work undefined, so the scope can grow without anyone agreeing to it.`,
-    ask: 'Please list every item that must be included. Which are “must-have for launch” and which are “nice to have later”?' },
-  { id: 'unbounded', topic: 'Scope boundary', cat: 'UNBOUNDED SCOPE', priority: 'High', key: 'scope',
+    ask: 'Please list every item that must be included. Which are “must-have for launch” and which are “nice to have later”?'
+  },
+  {
+    id: 'unbounded', topic: 'Scope boundary', cat: 'UNBOUNDED SCOPE', priority: 'High', key: 'scope',
     re: /\b(everything|all (?:the )?features|full[- ]featured|fully functional|end[- ]to[- ]end|complete (?:solution|system|platform|website)|all[- ]in[- ]one)\b/gi,
     why: (t) => `“${t}” can’t be estimated, because there is no list of what “everything” includes.`,
-    ask: 'Which specific features make up the first release? A rough list is fine.' },
-  { id: 'budget', topic: 'Budget', cat: 'UNDEFINED BUDGET', priority: 'High', key: 'budget',
+    ask: 'Which specific features make up the first release? A rough list is fine.'
+  },
+  {
+    id: 'budget', topic: 'Budget', cat: 'UNDEFINED BUDGET', priority: 'High', key: 'budget',
     re: /\b(cheap(?:ly)?|affordabl[ey]|low[- ]cost|budget[- ]friendly|reasonable (?:price|cost|budget|rate)s?|not (?:too )?expensive|within (?:my |our )?budget|competitive (?:price|rate)s?|low budget|small budget)\b/gi,
     why: (t) => `“${t}” means something different to client and builder.`,
-    ask: 'What is your budget, as a fixed amount or a range? That lets us propose what fits.' },
-  { id: 'seo', topic: 'Search visibility', cat: 'UNMEASURED REQUIREMENT', priority: 'Medium', key: 'seo',
+    ask: 'What is your budget, as a fixed amount or a range? That lets us propose what fits.'
+  },
+  {
+    id: 'seo', topic: 'Search visibility', cat: 'UNMEASURED REQUIREMENT', priority: 'Medium', key: 'seo',
     re: /\b(seo[- ]friendly|seo|search engine optimi[sz]ed?|optimi[sz]ed for search|rank(?:ing)? (?:on|in) google|google ranking)\b/gi,
     why: (t) => `“${t}” can mean basic page titles or a months-long marketing campaign.`,
-    ask: 'What does SEO mean here: technical basics only (titles, speed, sitemap), or ongoing keyword work with a target ranking?' },
-  { id: 'behaviour', topic: 'Behaviour', cat: 'UNDEFINED BEHAVIOUR', priority: 'Medium', key: 'behaviour',
+    ask: 'What does SEO mean here: technical basics only (titles, speed, sitemap), or ongoing keyword work with a target ranking?'
+  },
+  {
+    id: 'behaviour', topic: 'Behaviour', cat: 'UNDEFINED BEHAVIOUR', priority: 'Medium', key: 'behaviour',
     re: /\b(interactive|dynamic|engaging|animations?|ai[- ]powered|smart|intelligent|automated|automatic(?:ally)?|automation|personali[sz]ed|real[- ]time)\b/gi,
     why: (t) => `“${t}” doesn’t say what the system should actually do, or when.`,
-    ask: 'What exactly should happen, and what triggers it? (For example: “when an invoice is uploaded, the customer gets an email”.)' },
-  { id: 'unseen', topic: 'Unwritten context', cat: 'REFERS TO UNSEEN CONTEXT', priority: 'High', key: 'context',
+    ask: 'What exactly should happen, and what triggers it? (For example: “when an invoice is uploaded, the customer gets an email”.)'
+  },
+  {
+    id: 'unseen', topic: 'Unwritten context', cat: 'REFERS TO UNSEEN CONTEXT', priority: 'High', key: 'context',
     re: /\b(as discussed|as we talked|as per our (?:call|chat|meeting|discussion)|as agreed|like last time|as before|same as before|as usual|you know what i mean|as mentioned)\b/gi,
     why: (t) => `“${t}” points to a conversation this brief can’t see. Only written details can be relied on.`,
-    ask: 'Please restate what was agreed in that conversation in writing, so the brief matches your expectations.' },
+    ask: 'Please restate what was agreed in that conversation in writing, so the brief matches your expectations.'
+  },
 ];
 
 const REFERENCE_RE = /\b(similar to|same as|just like|something like|inspired by|in the style of|along the lines of|like)\s+(?:the\s+)?([A-Z][\w'’\-]*(?:\.[\w'’\-]+)*(?:\s+[A-Z][\w'’\-]*(?:\.[\w'’\-]+)*)?)/g;
@@ -129,6 +155,18 @@ const DATE_RES = [
   /\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/g, /\b\d{4}-\d{2}-\d{2}\b/g, /\bq[1-4]\s*(?:of\s*)?\d{4}\b/gi,
   new RegExp(`\\b(?:end of|middle of|start of|beginning of|mid)[- ](?:the\\s+)?(?:${MONTH})\\b`, 'gi'),
 ];
+DATE_RES.push(
+  new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?(?:${MONTH})\\b(?:,?\\s+\\d{4})?`, 'gi'),
+  new RegExp(`\\b(?:${MONTH})\\s+\\d{1,2}(?:st|nd|rd|th)?\\b(?:,?\\s+\\d{4})?`, 'gi'),
+);
+VAGUE.push({
+  id: 'weekday', topic: 'Delivery date', cat: 'RELATIVE DEADLINE', priority: 'High', key: 'deadline',
+  re: /\b(?:(?:next|this|coming|by|before|on)\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|tomorrow|tonight|next weekend|this weekend|end of day|eod)\b/gi,
+  why: (t) => `“${t}” depends on today’s date, so it is not an exact deadline.`,
+  ask: 'Please give the exact calendar date (day, month, year) and say whether it is a hard deadline or a target.'
+});
+FEATURES.find((f) => f.id === 'payments').re = /\b(payments?|pay online|checkout|stripe|razorpay|paypal|credit cards?|debit cards?|upi|apple pay|google pay|billing|subscriptions?|pay(?:ing)? (?:by|with|via|using)|card payments?|net ?banking|cash on delivery)\b/gi;
+
 const BUDGET_RES = [
   /(?:[$€£₹]|\busd|\binr|\brs\.?|\beur|\bgbp)\s?\d[\d,.]*\s*(?:k\b|lakhs?|lacs?|crores?|million|m\b)?/gi,
   /\b\d[\d,.]*\s*(?:k\s*)?(?:usd|inr|eur|gbp|dollars?|rupees?|euros?)\b/gi,
@@ -355,6 +393,7 @@ export function analyse(rawText) {
     for (const m of matchAll(v.re, text)) {
       const term = m[0].replace(/\.$/, ''); const key = lc(term);
       const c = clauseAt(m.index); if (!c) continue;
+      if (isNegated(c, m.index) || /\b(?:competitors?|rivals?)\b/i.test(c.text)) continue;
       marks.push({ start: m.index, end: m.index + term.length, type: 'v' });
       if (seenTerm.has(key)) continue;
       // "fast" next to a time word is a delivery date, not performance
@@ -464,7 +503,7 @@ export function analyse(rawText) {
   const clarity = total ? Math.round(((C + 0.35 * U) / total) * 100) : 0;
   const verdict = clarity >= 70 ? { level: 'good', text: 'Nearly ready. Confirm the open points, then start.' }
     : clarity >= 45 ? { level: 'mid', text: 'Not ready yet. A few client answers are needed first.' }
-    : { level: 'low', text: 'Not ready. Too much would have to be guessed.' };
+      : { level: 'low', text: 'Not ready. Too much would have to be guessed.' };
 
   /* title */
   let title = null;
@@ -475,7 +514,7 @@ export function analyse(rawText) {
     t = t.replace(/^\d+[- ]pages?\s+/i, '').replace(/\s+(?:and|or)\s*$/i, '').replace(/\s{2,}/g, ' ').trim();
     const generic = /^(?:web ?site|web ?page|site|web ?app(?:lication)?|app|portal|landing page|online store|platform|system)$/i.test(t);
     const biz = /\bfor\s+(?:my|our|a|an|the)\s+([a-z][\w&'’-]*(?:\s+[a-z][\w&'’-]*){0,2}?)(?=\s*(?:[:.,;]|\s+(?:with|that|where|to|which|and)\b|$))/i.exec(text);
-    if (t.length >= 3 && t.length <= 60 && !/^(a|an|the|some|something|it|this|that)$/i.test(t)) {
+    if (t.length >= 3 && t.length <= 60 && !/^(a|an|the|some|something|anything|everything|it|this|that)$/i.test(t)) {
       title = generic ? (biz && !/\bbusiness$/i.test(biz[1]) ? `${cap(biz[1])} ${lc(t)}` : `${cap(t)} project`) : cap(t.replace(/\bb2b\b/i, 'B2B'));
     }
   }
@@ -483,8 +522,8 @@ export function analyse(rawText) {
 
   const overview = wc < 3 ? 'The request is too short to analyse.'
     : `Draft brief based on a ${wc}-word client request${projectType ? ` for a ${projectType.label.toLowerCase()}` : ''}. ` +
-      `${C} requirement${C === 1 ? ' is' : 's are'} stated clearly and quoted below, ${U} use${U === 1 ? 's' : ''} unclear wording, and ${Mi} decision${Mi === 1 ? ' is' : 's are'} not mentioned at all. ` +
-      `Nothing has been assumed. Items marked unclear or missing need the client’s answer before work starts.`;
+    `${C} requirement${C === 1 ? ' is' : 's are'} stated clearly and quoted below, ${U} use${U === 1 ? 's' : ''} unclear wording, and ${Mi} decision${Mi === 1 ? ' is' : 's are'} not mentioned at all. ` +
+    `Nothing has been assumed. Items marked unclear or missing need the client’s answer before work starts.`;
 
   return {
     version: 2, sourceText: text, wordCount: wc, analysedAt: new Date().toISOString(),
