@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project brief — BriefReady</title>
+<title>Project brief — Reqwise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
@@ -16,7 +16,7 @@ import { mountChrome, ICON, esc, loadResult, load, save, drop, copyText, toast }
 mountChrome('brief.html');
 const main = document.getElementById('main');
 const r = loadResult();
-const KEY = 'briefready:brief';
+const KEY = 'reqwise:brief';
 
 if (!r) {
   main.innerHTML = `<section class="pagehead"><div class="wrap"><h1>No brief yet</h1><p>Analyse a request to generate a draft brief.</p></div></section><section class="pull"><div class="wrap"><div class="card noresult"><h2>Nothing to edit yet</h2><p class="note" style="margin-bottom:22px">Paste a client request and your draft brief will appear here.</p><a class="btn btn-primary" href="input.html">Analyse a request</a></div></div></section>`;

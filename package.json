@@ -1,5 +1,5 @@
 {
-  "name": "briefready",
+  "name": "reqwise",
   "version": "2.0.0",
   "description": "Turn a vague project request into a draft brief: confirmed vs unclear vs missing, with quotes, a deliverables checklist and client questions. No API key needed.",
   "main": "server.js",

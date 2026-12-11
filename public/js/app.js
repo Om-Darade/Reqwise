@@ -1,9 +1,9 @@
 /* Shared helpers: header/footer, storage, escaping, toast, copy */
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const BRAND = 'BriefReady';
+export const BRAND = 'Reqwise';
 
-const KEY_RESULT = 'briefready:result';
-const KEY_INPUT = 'briefready:input';
+const KEY_RESULT = 'reqwise:result';
+const KEY_INPUT = 'reqwise:input';
 const store = (() => { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; } catch { const m = {}; return { getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } }; } })();
 export const save = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch {} };
 export const load = (k) => { try { return JSON.parse(store.getItem(k)); } catch { return null; } };
