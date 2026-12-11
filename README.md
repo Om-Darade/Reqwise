@@ -2,6 +2,8 @@
 
 Paste a vague client request, get a draft project brief: **confirmed** vs **unclear** vs **missing**, every confirmed item backed by an exact quote, plus a deliverables checklist and questions for the client. Everything is editable and copyable.
 
+website = https://briefready-l7xc.onrender.com
+
 **No API key. No external AI service. No environment variables.** The analysis engine (`public/js/engine.js`) is rule-based and runs in the browser (and in Node for `/api/analyse`), so the "API key not configured" error cannot occur.
 
 ## Run locally
