@@ -1,4 +1,4 @@
-# BriefReady
+# Reqwise
 
 Paste a vague client request, get a draft project brief: **confirmed** vs **unclear** vs **missing**, every confirmed item backed by an exact quote, plus a deliverables checklist and questions for the client. Everything is editable and copyable.
 

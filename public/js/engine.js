@@ -1,4 +1,4 @@
-/* BriefReady analysis engine
+/* Reqwise analysis engine
  * ---------------------------------------------------------------
  * Deterministic, rule-based analysis of a raw project request.
  * No API key, no network, no AI service: it runs identically in the
