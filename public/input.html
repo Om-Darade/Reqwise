@@ -33,6 +33,42 @@
           <div class="editor-head"><label for="req">Client request</label>
             <div class="ex" role="group" aria-label="Load an example" id="ex"></div>
           </div>
+
+          <!-- PDF Import Feature -->
+<div class="pdf-import" id="pdfImport">
+
+    <div class="pdf-import-copy">
+        <strong>Upload your requirements PDF</strong>
+        <span>Extract project requirements directly from your PDF.</span>
+        <span>Maximum size: 10 MB | Maximum pages: 25</span>
+    </div>
+
+    <div class="pdf-import-actions">
+
+        <input
+            type="file"
+            id="pdfFile"
+            accept=".pdf,application/pdf"
+            hidden
+        >
+
+        <button
+            class="btn btn-line btn-sm"
+            type="button"
+            id="choosePdf"
+        >
+            Choose PDF
+        </button>
+
+        <span id="pdfStatus" class="pdf-status" role="status">
+            No PDF selected
+        </span>
+
+    </div>
+
+</div>
+<!-- End PDF Import Feature -->
+          
           <textarea id="req" maxlength="5000" placeholder="e.g. Build a modern website quickly"
             spellcheck="true"></textarea>
           <div class="editor-foot">
@@ -71,6 +107,7 @@
   <script type="module">
     import { mountChrome, ICON, EXAMPLES, saveResult, saveInput, loadInput } from './js/app.js';
     import { analyse } from './js/boost.js';
+    import { initPdfImport } from './js/pdf-import.js';
     mountChrome('input.html'); document.getElementById('ar').innerHTML = ICON.arrow;
     const req = document.getElementById('req'), meter = document.getElementById('meter'), err = document.getElementById('err');
     const upd = () => meter.textContent = `${req.value.length.toLocaleString()} / 5,000`;
@@ -78,6 +115,11 @@
     const ex = document.getElementById('ex');
     Object.keys(EXAMPLES).forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => { req.value = EXAMPLES[k]; upd(); err.classList.remove('show'); req.focus(); }; ex.appendChild(b); });
     req.addEventListener('input', upd);
+    // Initialize PDF Import Feature
+initPdfImport({
+    textarea: req,
+    errorBox: err
+});
     document.getElementById('clear').onclick = () => { req.value = ''; saveInput(''); upd(); err.classList.remove('show'); req.focus(); };
     function go() {
       const t = req.value.trim();
